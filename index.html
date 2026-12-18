@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plant ID</title>
+<meta name="description" content="Point your phone camera at a plant and find out what it is, using the Pl@ntNet identification API.">
+<meta name="theme-color" content="#1b4a2b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Plant ID">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="stage">
+  <div class="in">
+    <header class="bar">
+      <h1>Plant ID</h1>
+      <span class="quota" id="quota"></span>
+      <button class="icon" id="install" type="button" hidden>Install</button>
+      <button class="icon" id="open-settings" type="button" aria-label="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.5 7.5 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.5 7.5 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.5 7.5 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.5 7.5 0 0 0 2.6-1.5l2.4 1 2-3.4z"/></svg>
+      </button>
+    </header>
+
+    <div class="frame idle" id="frame">
+      <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+      <video id="video" playsinline muted autoplay></video>
+      <img id="still" alt="Your plant photo">
+      <div class="ph" id="ph">
+        <svg viewBox="0 0 200 240" aria-hidden="true">
+          <path d="M100 18C150 48 176 104 160 156 146 200 118 214 100 222 82 214 54 200 40 156 24 104 50 48 100 18Z" fill="currentColor" opacity=".18"/>
+          <path d="M100 18C150 48 176 104 160 156 146 200 118 214 100 222 82 214 54 200 40 156 24 104 50 48 100 18Z" fill="none" stroke="currentColor" stroke-width="3"/>
+          <path d="M100 32V238M100 72 72 54M100 72l28-18M100 106 60 84M100 106l40-22M100 140 52 118M100 140l48-22M100 174 62 157M100 174l38-17" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <p id="ph-text">Point the camera at one plant.<br>Fill the frame with a leaf or flower.</p>
+        <button class="btn shoot" id="start-cam" type="button">Start camera</button>
+      </div>
+      <div class="organs" id="organs" role="radiogroup" aria-label="Which part of the plant"></div>
+      <div class="scan"></div>
+      <div class="veil"><span>Asking Pl@ntNet…</span><button class="btn" id="stop" type="button">Stop</button></div>
+    </div>
+
+    <div class="controls" id="controls">
+      <input id="files" class="vh" type="file" accept="image/*" multiple>
+      <label for="files" class="side">
+        <span class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5.5-5 3.5 3 3-2.5L20 17"/></svg></span>
+        <span>Photos</span>
+      </label>
+      <button class="shutter" id="shutter" type="button" aria-label="Take photo"><span></span></button>
+      <button class="side" id="new-plant" type="button">
+        <span class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+        <span>New plant</span>
+      </button>
+    </div>
+    <div class="tray" id="tray" hidden></div>
+    <p class="msg" id="msg" role="status"></p>
+  </div>
+</section>
+
+<main>
+  <section class="result" id="result" hidden aria-live="polite"></section>
+  <section class="log" id="log">
+    <div class="loghead"><h2>Your finds</h2><span id="count"></span></div>
+    <input id="q" type="search" placeholder="Search your finds" aria-label="Search your finds" hidden>
+    <div class="grid" id="grid"><p class="empty">Nothing yet. Every plant you identify is kept here, on this phone.</p></div>
+  </section>
+</main>
+
+<footer>
+  <span>Identification by the <a href="https://plantnet.org" target="_blank" rel="noopener">Pl@ntNet</a> API. Results can be wrong: never eat a wild plant based on an app.</span>
+</footer>
+
+<dialog id="settings" aria-labelledby="settings-title">
+  <form method="dialog" id="settings-form">
+    <h2 id="settings-title" tabindex="-1" autofocus>Settings</h2>
+    <div class="setup" id="setup">
+      <p>Plant ID uses your own free Pl@ntNet key. One-time setup:</p>
+      <ol>
+        <li>Create a free account at <a href="https://my.plantnet.org" target="_blank" rel="noopener">my.plantnet.org</a> and open its API key settings.</li>
+        <li>Tick <b>Expose my API key</b>.</li>
+        <li>Under <b>Authorized domains</b>, add this app’s address exactly:
+          <span class="origin"><code id="origin"></code><button class="btn ghost small" id="copy-origin" type="button">Copy</button></span></li>
+        <li>Save there, then paste your API key below.</li>
+      </ol>
+    </div>
+    <label for="key">Pl@ntNet API key</label>
+    <div class="keyrow">
+      <input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your key">
+      <button class="btn ghost small" id="show-key" type="button">Show</button>
+    </div>
+    <label for="lang">Common names in</label>
+    <select id="lang">
+      <option value="en">English</option><option value="fr">Français</option><option value="es">Español</option>
+      <option value="pt">Português</option><option value="de">Deutsch</option><option value="it">Italiano</option>
+      <option value="nl">Nederlands</option><option value="ca">Català</option><option value="pl">Polski</option>
+      <option value="cs">Čeština</option><option value="tr">Türkçe</option><option value="ja">日本語</option>
+      <option value="zh">中文</option><option value="ar">العربية</option>
+    </select>
+    <p class="hint">Your key stays on this phone. It is never put in the app’s code or sent anywhere except Pl@ntNet.</p>
+    <p class="hint" id="install-hint"></p>
+    <div class="acts">
+      <button class="btn" value="save" id="save-settings">Save</button>
+      <button class="btn ghost" value="cancel" formnovalidate>Close</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
