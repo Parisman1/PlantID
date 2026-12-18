@@ -48,6 +48,23 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .organs button{min-height:36px;padding:0 12px;border-radius:999px;border:0;background:rgb(6 22 12/.62);color:#fff;font-size:14px;font-weight:500;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .organs button[aria-checked=true]{background:var(--acc);color:var(--accink);font-weight:600}
 .still .organs,.busy .organs{display:none}
+.hud{position:absolute;top:58px;left:14px;right:14px;z-index:3;display:grid;gap:2px;padding:10px 14px;border:0;border-radius:16px;background:rgb(6 22 12/.72);color:#fff;text-align:start;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hud[hidden]{display:none}
+.hud-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.hud b{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:22px;line-height:1.15}
+#hud-pct{font-weight:600;color:var(--acc);font-variant-numeric:tabular-nums}
+.hud i{color:#cfe3c4;font-size:15px}
+#hud-status{font-size:14px;color:#cfe3c4}
+.hud:not(.has) .hud-top,.hud:not(.has) i{display:none}
+.hud:not(.has) #hud-status{font-size:15px;color:#fff}
+.hud.busy #hud-status::before{content:"";display:inline-block;width:8px;height:8px;margin-inline-end:8px;border-radius:50%;background:var(--acc);vertical-align:1px;animation:pulse 1s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.25}}
+.c{transition:transform .25s,border-color .25s}
+.lock .c,.asking .c{border-color:#fff}
+.lock .tl,.asking .tl{transform:translate(6px,6px)}.lock .tr,.asking .tr{transform:translate(-6px,6px)}
+.lock .bl,.asking .bl{transform:translate(6px,-6px)}.lock .br,.asking .br{transform:translate(-6px,-6px)}
+#live[aria-pressed=true] .round{background:var(--acc);color:var(--accink)}
+.tray .btn{flex:none;background:rgb(255 255 255/.12)}
 .scan{display:none;position:absolute;left:8%;right:8%;height:3px;top:10%;background:var(--acc);box-shadow:0 0 18px 4px rgb(245 179 36/.55);border-radius:3px;z-index:2}
 .veil{display:none;position:absolute;inset:auto 0 0;padding:48px 16px 18px;background:linear-gradient(transparent,rgb(6 22 12/.88));color:#fff;z-index:4;align-items:center;justify-content:space-between;gap:12px}
 .veil span{font-weight:600}
@@ -135,4 +152,4 @@ dialog input,dialog select{width:100%;min-height:48px;padding:10px 14px;border-r
 .hint{font-size:14px;color:var(--muted);margin:12px 0 0}
 .hint:empty{display:none}
 @media(max-width:380px){.organs{gap:5px;padding:0 8px}.organs button{padding:0 10px;font-size:13px}}
-@media(prefers-reduced-motion:reduce){.busy .scan{animation:none;top:50%}.flash{animation:none}.shutter span{transition:none}}
+@media(prefers-reduced-motion:reduce){.c{transition:none}.lock .c,.asking .c{transform:none}.hud.busy #hud-status::before{animation:none}.busy .scan{animation:none;top:50%}.flash{animation:none}.shutter span{transition:none}}

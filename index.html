@@ -43,6 +43,11 @@
         <p id="ph-text">Point the camera at one plant.<br>Fill the frame with a leaf or flower.</p>
         <button class="btn shoot" id="start-cam" type="button">Start camera</button>
       </div>
+      <button class="hud" id="hud" type="button" hidden aria-live="polite">
+        <span class="hud-top"><b id="hud-name"></b><span id="hud-pct"></span></span>
+        <i id="hud-sci"></i>
+        <span id="hud-status"></span>
+      </button>
       <div class="organs" id="organs" role="radiogroup" aria-label="Which part of the plant"></div>
       <div class="scan"></div>
       <div class="veil"><span>Asking Pl@ntNet…</span><button class="btn" id="stop" type="button">Stop</button></div>
@@ -55,9 +60,9 @@
         <span>Photos</span>
       </label>
       <button class="shutter" id="shutter" type="button" aria-label="Take photo"><span></span></button>
-      <button class="side" id="new-plant" type="button">
-        <span class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
-        <span>New plant</span>
+      <button class="side" id="live" type="button" aria-pressed="true" title="Identify automatically while you point the camera">
+        <span class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M7.1 7.1a7 7 0 0 0 0 9.8M16.9 7.1a7 7 0 0 1 0 9.8M4.2 4.2a11 11 0 0 0 0 15.6M19.8 4.2a11 11 0 0 1 0 15.6"/></svg></span>
+        <span>Live</span>
       </button>
     </div>
     <div class="tray" id="tray" hidden></div>

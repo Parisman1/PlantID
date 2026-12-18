@@ -2,7 +2,8 @@
 
 A small web app for your phone: point the camera at a plant and it tells you what it is, using the free [Pl@ntNet](https://plantnet.org) identification API.
 
-- Live camera viewfinder, or pick photos from your library
+- **Live mode**: point the camera at a plant, hold still for a moment, and its name appears over the camera view. No shutter needed
+- Photo mode: take or pick photos when you want more control
 - Tag each photo as leaf, flower, fruit or bark (or leave it on Auto)
 - Add up to 5 photos of the same plant to sharpen the match
 - Best match with confidence, lookalikes, Pl@ntNet reference photos, and links to GBIF, Wikipedia and Plants of the World
@@ -38,13 +39,28 @@ Open the Pages address, paste your key into the Settings screen that appears, an
 
 To install it: on iPhone, tap **Share → Add to Home Screen** in Safari. On Android, tap **Install** in the app's header or **Add to Home screen** in Chrome's menu.
 
+## Live mode
+
+Live is on by default (the **Live** button next to the shutter). While it's on, the app looks at the viewfinder five times a second and asks Pl@ntNet only when:
+
+- the phone has been held steady for about a second,
+- the view has enough detail and light (blank walls, sky and dark pockets are skipped),
+- the view is clearly different from the last one it identified, and
+- at least 3.5 seconds have passed since the last request.
+
+Each request counts against your daily Pl@ntNet allowance, so Live also pauses itself after 12 automatic requests with no tap on the screen, until you tap to resume. The shutter button asks straight away. Confident matches (40% or more) are saved to your finds, but not the same plant twice within 10 minutes.
+
+Turn Live off to use photo mode: the shutter takes a picture, and you can add up to 5 photos of different parts of the same plant (leaf, flower, fruit, bark) for a better match.
+
+All these limits are in the `LIVE` settings at the top of `app.js`. They are first guesses, so adjust them if Live feels too eager or too slow on your phone.
+
 ## How it works
 
 | File | What it does |
 | --- | --- |
 | `index.html` | The page: viewfinder, controls, results, finds, settings |
 | `styles.css` | Styles, light and dark |
-| `app.js` | Camera, calls to Pl@ntNet, results, the finds log (IndexedDB), settings (localStorage) |
+| `app.js` | Camera, Live mode, calls to Pl@ntNet, results, the finds log (IndexedDB), settings (localStorage) |
 | `sw.js` | Service worker: keeps the app itself available offline. Identifying always needs a connection |
 | `manifest.webmanifest`, `icons/` | Home-screen name and icons |
 

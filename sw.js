@@ -1,5 +1,5 @@
 // Keeps the app itself available offline. Identification always needs the network.
-const CACHE = 'plantid-v1';
+const CACHE = 'plantid-v2';
 const FONTS = 'plantid-fonts';
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest',
   'icons/favicon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
